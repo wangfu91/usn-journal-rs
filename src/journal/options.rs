@@ -13,6 +13,8 @@ use super::defaults::DEFAULT_BUFFER_BYTES_NONZERO;
 ///
 /// Use [`JournalIterOptions::builder`] for the fluent builder API.
 pub struct JournalIterOptions {
+    /// Whether to create the journal if it is inactive.
+    pub(crate) create_if_missing: bool,
     /// USN from which enumeration should begin.
     pub(crate) start_usn: Usn,
     /// Reason-mask filter applied by the kernel.
@@ -31,6 +33,7 @@ pub struct JournalIterOptions {
 impl Default for JournalIterOptions {
     fn default() -> Self {
         JournalIterOptions {
+            create_if_missing: true,
             start_usn: Usn::new(0),
             reason_mask: UsnReason::ALL,
             only_on_close: false,
@@ -42,6 +45,11 @@ impl Default for JournalIterOptions {
 }
 
 impl JournalIterOptions {
+    /// Return whether iterator construction creates an inactive journal.
+    pub fn create_if_missing(&self) -> bool {
+        self.create_if_missing
+    }
+
     /// Return the USN from which enumeration begins.
     pub fn start_usn(&self) -> Usn {
         self.start_usn
@@ -98,6 +106,14 @@ pub struct JournalIterOptionsBuilder {
 }
 
 impl JournalIterOptionsBuilder {
+    /// Create the journal if it is inactive (default: `true`).
+    ///
+    /// Set to `false` to return [`crate::UsnError::JournalNotActive`] instead.
+    pub fn create_if_missing(mut self, v: bool) -> Self {
+        self.inner.create_if_missing = v;
+        self
+    }
+
     /// Set the starting USN.
     pub fn start_usn(mut self, v: Usn) -> Self {
         self.inner.start_usn = v;

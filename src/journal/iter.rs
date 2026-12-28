@@ -248,6 +248,29 @@ mod construction_tests {
 
     #[test]
     #[allow(clippy::too_many_arguments)] // The mock matches the eight-argument Win32 ABI.
+    fn read_only_iterator_does_not_retry_or_create_an_inactive_journal() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use windows::Win32::Foundation::ERROR_JOURNAL_NOT_ACTIVE;
+
+        static CALLS: AtomicUsize = AtomicUsize::new(0);
+        let mut injector = InjectorPP::new();
+        crate::test_support::mock_device_io_control!(injector, {
+            CALLS.fetch_add(1, Ordering::Relaxed);
+            Err(windows::core::Error::from(ERROR_JOURNAL_NOT_ACTIVE))
+        });
+        let volume = crate::test_support::mock_volume();
+        assert!(JournalIterOptions::default().create_if_missing());
+        let options = JournalIterOptions::builder()
+            .create_if_missing(false)
+            .build()
+            .unwrap();
+        let result = volume.journal().iter_with_options(options);
+        assert!(matches!(result, Err(crate::UsnError::JournalNotActive)));
+        assert_eq!(CALLS.load(Ordering::Relaxed), 1);
+    }
+
+    #[test]
+    #[allow(clippy::too_many_arguments)] // The mock matches the eight-argument Win32 ABI.
     fn legacy_iterator_waits_but_new_default_finishes_and_reuses_supplied_buffer() {
         let mut injector = InjectorPP::new();
         crate::test_support::mock_device_io_control!(injector, Ok(()));
