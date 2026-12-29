@@ -1,10 +1,10 @@
 [package]
 name = "usn-journal-rs"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2024"
 rust-version = "1.88"
 autoexamples = false
-description = "A Rust library for working with the NTFS USN change journal and enumerating the MFT."
+description = "Read NTFS/ReFS USN change journals, enumerate MFT entries, and resolve file IDs to paths on Windows."
 license = "MIT"
 repository = "https://github.com/wangfu91/usn-journal-rs"
 keywords = ["usn-journal", "filesystem", "ntfs", "mft", "refs"]
@@ -28,7 +28,7 @@ unreachable = "deny"
 [dependencies]
 bitflags = "2"
 log = "0.4"
-lru = "0.18"
+lru = "0.19.3"
 thiserror = "2"
 
 [target.'cfg(windows)'.dependencies.windows]
@@ -38,7 +38,6 @@ features = [
     "Win32_System_IO",
     "Win32_Storage_FileSystem",
     "Win32_Security",
-    "Win32_System_WindowsProgramming",
     "Win32_System_Ioctl",
     "Win32_System_Time",
     "Win32_System_Threading",

@@ -28,11 +28,11 @@ and Administrator privileges.
 
 ## Quick start
 
-Requires Windows and Rust 1.88 or later. The examples use the 0.5.0 API:
+Requires Windows and Rust 1.88 or later. The examples use the 0.5.1 API:
 
 ```toml
 [dependencies]
-usn-journal-rs = "0.5.0"
+usn-journal-rs = "0.5.1"
 ```
 
 Iterate the USN change journal on drive `C:`:
@@ -63,7 +63,16 @@ fn main() -> Result<(), UsnError> {
 }
 ```
 
+By default, constructing an iterator creates the journal if it is inactive.
+To read only an existing journal, add `.create_if_missing(false)` before
+`.build()?` in the example above. If the journal is inactive,
+`try_iter_with_options` returns `UsnError::JournalNotActive`.
+
 ### Watch for live changes
+
+This example calls `query_or_create()` before constructing the iterator.
+To avoid creating a journal at either step, use `journal.query()?` to get
+the tail and set `.create_if_missing(false)` on the builder.
 
 `Volume` exposes convenience accessors — `journal()`, `mft()`, and
 `path_resolver()` — so you rarely need to import the reader types directly. To

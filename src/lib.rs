@@ -6,7 +6,9 @@
 //!
 //! This crate provides safe, ergonomic abstractions for accessing the USN
 //! change journal on NTFS/ReFS and FSCTL enumeration where the filesystem supports it.
-//! It enables applications to efficiently monitor, enumerate file system changes on Windows.
+//! Applications can enumerate existing changes or monitor new ones on Windows.
+//! Journal iterators create a journal by default if none is active. To read an existing
+//! journal without creating one, use [`journal::JournalIterOptionsBuilder::create_if_missing`].
 //!
 //! ## Features
 //! - Enumerate USN journal records or MFT entries as Rust iterators

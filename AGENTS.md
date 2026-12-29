@@ -30,3 +30,12 @@ selects ReFS coverage, and `BENCH_RECORD_LIMIT` bounds journal benchmarks.
 - Journal `iter()` retains the 0.4.1 tail wait; `try_iter()` uses non-waiting defaults.
 - Fid::Standard stores NTFS references; Fid::Extended supports ReFS/v3 IDs.
 - PathResolver is uncached by default; opt into caching only for stable trees.
+- Journal iterators create inactive journals by default. Preserve the query-only
+  path for `create_if_missing(false)` and its `UsnError::JournalNotActive` result.
+
+## Release checks
+
+Keep the package version, lockfile, README dependency example and dated changelog
+in sync. Check Rust 1.88 and both Windows cross-targets as in CONTRIBUTING.md.
+Report skipped device tests separately. Pushing a new version tag triggers
+publication, so keep release preparation separate from tagging.
