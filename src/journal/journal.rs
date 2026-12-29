@@ -76,7 +76,11 @@ impl<'a> UsnJournal<'a> {
         options: JournalIterOptions,
         mut buffer: Vec<u8>,
     ) -> UsnResult<UsnJournalIter> {
-        let journal_data = self.query_or_create()?;
+        let journal_data = if options.create_if_missing {
+            self.query_or_create()?
+        } else {
+            self.query()?
+        };
         buffer.resize(options.buffer_bytes.get(), 0);
         Ok(UsnJournalIter::new(
             self.volume.shared_handle(),
