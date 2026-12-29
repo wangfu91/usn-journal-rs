@@ -15,11 +15,14 @@ cargo doc --locked --no-deps --all-features
 cargo package --locked
 cargo publish --locked --registry crates-io --dry-run
 cargo +1.88.0 check --locked --lib
+cargo check --locked --lib --target aarch64-pc-windows-msvc
+cargo check --locked --lib --target i686-pc-windows-msvc
 ```
 
 For uncommitted review changes, add `--allow-dirty` to the package and publish
-dry-run commands. Neither command uploads a crate. CI also checks the library
-for Windows ARM64 and i686; these are compile checks, not runtime tests.
+dry-run commands. Neither command uploads a crate. The last two commands
+match CI's compile checks for Windows ARM64 and i686. Install missing targets
+with `rustup target add aarch64-pc-windows-msvc i686-pc-windows-msvc`.
 
 Run device tests from an Administrator process on suitable volumes:
 `USN_TEST_DRIVE` selects NTFS (default `C`) and `USN_REFS_TEST_DRIVE` selects ReFS
@@ -41,12 +44,12 @@ error when ReFS rejects `FSCTL_ENUM_USN_DATA`.
 3. Review the changes and require successful Windows, MSRV, and cross-target CI
    on the release commit before tagging it.
 4. Create and push a new annotated tag matching the package version, for example
-   `v0.5.0`. Only a newly created, non-deleted `v*` tag push may publish. Branch
+   `v0.5.1`. Only a newly created, non-deleted `v*` tag push may publish. Branch
    pushes, PR merges, tag updates, and tag deletions cannot authorize an upload.
 
    ```powershell
-   git tag --annotate v0.5.0 --message "usn-journal-rs 0.5.0"
-   git push origin v0.5.0
+   git tag --annotate v0.5.1 --message "usn-journal-rs 0.5.1"
+   git push origin v0.5.1
    ```
 
 5. Observe the **Publish to crates.io** workflow. It validates the tag and

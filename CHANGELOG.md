@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.1] - 2026-12-30
+
+### Added
+
+- Set `JournalIterOptions::builder().create_if_missing(false)` to read an
+  existing journal without creating one. Iterator construction returns
+  `UsnError::JournalNotActive` if the journal is inactive. Automatic creation
+  remains enabled by default ([#21](https://github.com/wangfu91/usn-journal-rs/pull/21)).
+
 ## [0.5.0] - 2026-10-13
 
 API refinements for Windows USN journals, FSCTL enumeration, and live paths.
@@ -194,6 +203,7 @@ MFT iteration remains infallible to construct after options have been validated:
 - Support for Windows NTFS and ReFS volumes
 - CI workflow
 
+[0.5.1]: https://github.com/wangfu91/usn-journal-rs/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/wangfu91/usn-journal-rs/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/wangfu91/usn-journal-rs/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/wangfu91/usn-journal-rs/compare/v0.3.0...v0.4.0

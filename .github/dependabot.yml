@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    # Keep routine updates within Cargo.toml's existing version requirements.
+    versioning-strategy: lockfile-only
+    groups:
+      cargo-dependencies:
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    ignore:
+      # The pinned toolchain is the minimum supported Rust version.
+      - dependency-name: "dtolnay/rust-toolchain"

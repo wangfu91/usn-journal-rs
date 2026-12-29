@@ -109,6 +109,17 @@ impl JournalIterOptionsBuilder {
     /// Create the journal if it is inactive (default: `true`).
     ///
     /// Set to `false` to return [`crate::UsnError::JournalNotActive`] instead.
+    ///
+    /// ```no_run
+    /// use usn_journal_rs::{journal::JournalIterOptions, volume::Volume};
+    ///
+    /// # fn main() -> Result<(), usn_journal_rs::UsnError> {
+    /// let volume = Volume::from_drive_letter('C')?;
+    /// let options = JournalIterOptions::builder().create_if_missing(false).build()?;
+    /// let entries = volume.journal().iter_with_options(options)?;
+    /// # Ok(())
+    /// # }
+    /// ```
     pub fn create_if_missing(mut self, v: bool) -> Self {
         self.inner.create_if_missing = v;
         self
