@@ -34,6 +34,14 @@ The ReFS enumeration test compares the library with a direct Win32 call. It
 validates 128-bit IDs when supported, or verifies the original unsupported-operation
 error when ReFS rejects `FSCTL_ENUM_USN_DATA`.
 
+## Code scanning
+
+[CodeQL](.github/workflows/codeql.yml) scans Rust and GitHub Actions on pull
+requests targeting `main`, pushes to `main`, and Mondays at 02:30 UTC. Keep
+GitHub's default setup disabled while this workflow manages scans. Use
+`pull_request` so Dependabot can upload results with its read-only token.
+Check both `Analyze (actions)` and `Analyze (rust)` on dependency updates.
+
 ## Release
 
 1. Configure the repository Actions secret `CARGO_REGISTRY_TOKEN` with permission
